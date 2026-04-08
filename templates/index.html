@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 我的博客{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <!-- 搜索框 -->
+        <form method="get" action="{{ url_for('index') }}" class="d-flex mb-4">
+            <input type="text" name="q" class="form-control me-2" placeholder="搜索文章..." value="{{ search }}">
+            <button type="submit" class="btn btn-primary">搜索</button>
+        </form>
+
+        <!-- 文章列表 -->
+        {% for post in posts %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="card-title h4">
+                        <a href="{{ url_for('post_detail', post_id=post[0]) }}" class="text-decoration-none">{{ post[1] }}</a>
+                    </h2>
+                    <p class="card-text">{{ post[2][:200] }}...</p>
+                    <p class="card-text text-muted small">
+                        作者：{{ post[4] }} | 发布时间：{{ post[3] }}
+                        {% if post[5] %} | 分类：{{ post[5] }}{% endif %}
+                        | 评论：{{ comment_count_map.get(post[0], 0) }}
+                    </p>
+                    {% if tags_map.get(post[0]) %}
+                        <div>
+                            标签：
+                            {% for tag in tags_map.get(post[0]) %}
+                                <span class="badge bg-secondary">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p>还没有文章，快来写一篇吧！</p>
+        {% endfor %}
+
+        <!-- 分页 -->
+        <nav>
+            <ul class="pagination justify-content-center">
+                {% if page > 1 %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('index', page=page-1, category=category_id, tag=tag_id, q=search) }}">上一页</a>
+                    </li>
+                {% endif %}
+                <li class="page-item disabled"><span class="page-link">第 {{ page }} / {{ total_pages }} 页</span></li>
+                {% if page < total_pages %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('index', page=page+1, category=category_id, tag=tag_id, q=search) }}">下一页</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+
+    <!-- 侧边栏 -->
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-header">分类</div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><a href="{{ url_for('index') }}">全部</a></li>
+                    {% for cat in categories %}
+                        <li><a href="{{ url_for('index', category=cat[0]) }}">{{ cat[1] }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-header">标签</div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><a href="{{ url_for('index') }}">全部</a></li>
+                    {% for tag in all_tags %}
+                        <li><a href="{{ url_for('index', tag=tag[0]) }}">{{ tag[1] }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

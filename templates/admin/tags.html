@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}管理标签{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>管理标签</h3>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            {% for tag in tags %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ tag[1] }}
+                    <div>
+                        <a href="{{ url_for('edit_tag', tag_id=tag[0]) }}" class="btn btn-sm btn-outline-secondary">编辑</a>
+                        <form method="post" action="{{ url_for('delete_tag', tag_id=tag[0]) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('确定删除标签“{{ tag[1] }}”吗？')">删除</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

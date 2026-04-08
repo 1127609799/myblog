@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}编辑文章{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">编辑文章</div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">标题</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ post[1] }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">内容</label>
+                        <textarea class="form-control" id="content" name="content" rows="10" required>{{ post[2] }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">分类</label>
+                        <select class="form-select" id="category_id" name="category_id">
+                            <option value="">无</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat[0] }}" {% if post[3] == cat[0] %}selected{% endif %}>{{ cat[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tags" class="form-label">标签（英文逗号分隔）</label>
+                        <input type="text" class="form-control" id="tags" name="tags" value="{{ tags_str }}" placeholder="例如: Python,Flask">
+                    </div>
+                    <button type="submit" class="btn btn-primary">保存修改</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

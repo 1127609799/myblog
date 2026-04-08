@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post[1] }} - 我的博客{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body">
+        <h1 class="card-title">{{ post[1] }}</h1>
+        <p class="text-muted">作者：{{ post[6] }} | 发布时间：{{ post[3] }} | 阅读次数：{{ post[7] }}</p>
+        {% if post[7] %}
+            <p>分类：{{ post[7] }}</p>
+        {% endif %}
+        {% if tag_names %}
+            <p>标签：
+                {% for tag in tag_names %}
+                    <span class="badge bg-secondary">{{ tag }}</span>
+                {% endfor %}
+            </p>
+        {% endif %}
+        <div class="card-text">
+            {{ post[2]|safe }}
+        </div>
+    </div>
+</div>
+
+<h3>评论</h3>
+{% if comments %}
+    <ul class="list-unstyled">
+        {% for comment in comments %}
+            <li class="border-bottom pb-2 mb-2">
+                <strong>{{ comment[3] if comment[3] else '匿名用户' }}</strong>
+                ({{ comment[2] }})
+                <p>{{ comment[1] }}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>👍 {{ like_dict.get(comment[0], 0) }} 赞</span>
+                    {% if session.is_admin %}
+                        <form method="post" action="{{ url_for('delete_comment', comment_id=comment[0]) }}" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('确定删除这条评论吗？')">删除</button>
+                        </form>
+                    {% endif %}
+                </div>
+                <form method="post" action="{{ url_for('like_comment', comment_id=comment[0]) }}" class="mt-1">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">👍 点赞</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>还没有评论，快来抢沙发！</p>
+{% endif %}
+
+{% if session.user_id %}
+    <h3>发表评论</h3>
+    <form method="post" action="{{ url_for('add_comment', post_id=post[0]) }}">
+        <textarea name="content" rows="3" class="form-control mb-2" required></textarea>
+        <button type="submit" class="btn btn-primary">提交评论</button>
+    </form>
+{% else %}
+    <p>请 <a href="{{ url_for('login') }}">登录</a> 后评论。</p>
+{% endif %}
+{% endblock %}

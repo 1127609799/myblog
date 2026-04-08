@@ -1,0 +1,10 @@
+.priority {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+.priority-1 { background-color: #dc3545; }
+.priority-2 { background-color: #fd7e14; }
+.priority-3 { background-color: #198754; }
